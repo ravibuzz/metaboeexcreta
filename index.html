@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Interativo de Farmacologia - Excreção e Biotransformação</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .option-btn {
+            transition: all 0.2s ease-in-out;
+        }
+        .option-btn:hover:not([disabled]) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .correct-answer {
+            background-color: #dcfce7; /* green-100 */
+            border-color: #22c55e; /* green-500 */
+        }
+        .incorrect-answer {
+            background-color: #fee2e2; /* red-100 */
+            border-color: #ef4444; /* red-500 */
+        }
+        .feedback-correct {
+            border-left: 4px solid #22c55e;
+            background-color: #f0fdf4;
+        }
+        .feedback-incorrect {
+            border-left: 4px solid #ef4444;
+            background-color: #fef2f2;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-4xl">
+        <header class="text-center mb-10">
+            <h1 class="text-3xl md:text-4xl font-bold text-cyan-700">Quiz de Farmacologia</h1>
+            <p class="text-lg text-gray-600 mt-2">Teste seus conhecimentos sobre Biotransformação e Excreção de Fármacos.</p>
+        </header>
+
+        <main id="quiz-container">
+            <!-- As questões serão inseridas aqui pelo JavaScript -->
+        </main>
+
+        <footer class="text-center mt-12 text-gray-500 text-sm">
+            <p>&copy; 2024 - Conteúdo educacional para fins de estudo.</p>
+        </footer>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                blockTitle: "Bloco 1: Fundamentos da Biotransformação e Metabólitos",
+                questions: [
+                    {
+                        questionText: "Um pesquisador está desenvolvendo um novo fármaco lipossolúvel para uma condição crônica. O objetivo é que o fármaco tenha uma duração de ação prolongada, mas que seja eventualmente eliminado do organismo de forma eficiente. Considerando os princípios da biotransformação, qual é o principal objetivo desse processo metabólico para facilitar a excreção do fármaco?",
+                        options: [
+                            "Aumentar a lipossolubilidade do fármaco para facilitar sua reabsorção tubular renal.",
+                            "Transformar o fármaco em metabólitos ativos para prolongar seu efeito terapêutico antes da redistribuição.",
+                            "Tornar o fármaco mais polar (hidrossolúvel) para que ele possa ser solubilizado na urina e excretado pelos rins.",
+                            "Inativar o fármaco através de enzimas plasmáticas, sendo esta a principal via de eliminação para a maioria das substâncias."
+                        ],
+                        correctAnswerIndex: 2,
+                        feedback: [
+                            "Incorreto. Aumentar a lipossolubilidade dificultaria a excreção renal, favorecendo a reabsorção tubular passiva e prolongando a permanência do fármaco no corpo.",
+                            "Incorreto. Embora a formação de metabólitos ativos possa ocorrer, este não é o objetivo final para a eliminação. O objetivo principal da biotransformação para excreção é a inativação e o aumento da polaridade.",
+                            "Correto. O principal objetivo da biotransformação é aumentar a polaridade (hidrossolubilidade) dos fármacos lipossolúveis, convertendo-os em metabólitos mais fáceis de serem eliminados na urina.",
+                            "Incorreto. A principal estrutura responsável pela biotransformação é o fígado. As enzimas plasmáticas participam do metabolismo de alguns fármacos, mas não são a principal via para a maioria deles."
+                        ]
+                    },
+                    {
+                        questionText: "Um paciente em tratamento com Diazepam, um benzodiazepínico de longa duração, relata que os efeitos sedativos persistem por um período considerável. A análise farmacocinética revela a presença de Oxazepam no plasma. Qual das seguintes afirmações descreve corretamente a situação?",
+                        options: [
+                           "O Diazepam é um pró-fármaco que é convertido em Oxazepam, sua forma inativa, para ser excretado.",
+                           "O Diazepam sofre biotransformação gerando o Oxazepam, um metabólito que também possui atividade farmacológica, contribuindo para a duração do efeito.",
+                           "O Oxazepam é um indutor enzimático do metabolismo do Diazepam, acelerando sua própria formação e excreção.",
+                           "O Diazepam é eliminado de forma inalterada, e a presença de Oxazepam é resultado de um metabólito endógeno sem relação com o fármaco."
+                        ],
+                        correctAnswerIndex: 1,
+                        feedback: [
+                            "Incorreto. O Diazepam já é um fármaco ativo. O Oxazepam é um de seus metabólitos, que, crucialmente, também é farmacologicamente ativo, e não inativo.",
+                            "Correto. O Diazepam é metabolizado no fígado a metabólitos ativos, como o nordazepam e o oxazepam. A atividade farmacológica desses metabólitos contribui significativamente para a longa duração de ação do Diazepam.",
+                            "Incorreto. O Oxazepam é um produto do metabolismo, não um indutor enzimático que afeta a via metabólica do Diazepam.",
+                            "Incorreto. O Diazepam sofre extensa biotransformação. O Oxazepam é um metabólito direto e conhecido do Diazepam, sendo a causa da persistência do efeito."
+                        ]
+                    },
+                    {
+                        questionText: "Um estudante de farmácia está revisando o conceito de pró-fármacos. Ele se depara com o exemplo da Levodopa, utilizada no tratamento da doença de Parkinson. Qual mecanismo descreve corretamente a ação da Levodopa como pró-fármaco?",
+                        options: [
+                            "A Levodopa é um fármaco ativo que, após biotransformação, gera um metabólito inativo, a Dopamina.",
+                            "A Levodopa é uma substância inativa que precisa sofrer biotransformação para se converter em Dopamina, o composto farmacologicamente ativo.",
+                            "A Levodopa e a Dopamina são ambos metabólitos ativos que se redistribuem pelo tecido adiposo.",
+                            "A Levodopa inibe a biotransformação da Dopamina, aumentando sua concentração plasmática e seu efeito terapêutico."
+                        ],
+                        correctAnswerIndex: 1,
+                        feedback: [
+                            "Incorreto. A premissa está invertida. A Levodopa é a substância precursora (pró-fármaco), e a Dopamina é o metabólito ativo.",
+                            "Correto. Pró-fármacos são compostos inativos que são metabolizados no organismo para gerar a forma ativa. A Levodopa é administrada porque consegue atravessar a barreira hematoencefálica (ao contrário da dopamina), onde é convertida em dopamina.",
+                            "Incorreto. A Levodopa é um pró-fármaco, não um metabólito ativo. A Dopamina é o fármaco ativo.",
+                            "Incorreto. A Levodopa não inibe o metabolismo da Dopamina; ela é a fonte da Dopamina no sistema nervoso central."
+                        ]
+                    },
+                    {
+                        questionText: "Durante uma aula sobre metabolismo de fármacos, o professor cita exemplos de substâncias que são largamente eliminadas sem sofrer biotransformação significativa. Qual dos seguintes fármacos é um exemplo clássico desse tipo de eliminação?",
+                        options: [
+                            "Diazepam.",
+                            "Ácido Acetilsalicílico (AAS).",
+                            "Morfina.",
+                            "Penicilina."
+                        ],
+                        correctAnswerIndex: 3,
+                        feedback: [
+                            "Incorreto. O Diazepam, como visto em outra questão, sofre extensa biotransformação hepática, gerando metabólitos ativos.",
+                            "Incorreto. O AAS é rapidamente hidrolisado a ácido salicílico (um metabólito ativo), que por sua vez é conjugado antes da excreção.",
+                            "Incorreto. A morfina sofre significativa conjugação (reação de Fase 2) no fígado, gerando metabólitos como a morfina-6-glicuronídeo, que é ainda mais potente que a própria morfina.",
+                            "Correto. A penicilina é um exemplo clássico de fármaco que é eliminado rapidamente e em grande parte de forma inalterada na urina, através da secreção tubular ativa."
+                        ]
+                    },
+                    {
+                        questionText: "A biotransformação não serve apenas para terminar os efeitos de um fármaco. Em alguns casos, ela é o passo inicial para que o efeito comece. Qual dos seguintes exemplos ilustra um fármaco que se torna ativo APÓS o metabolismo?",
+                        options: [
+                            "O Diazepam é convertido em Oxazepam, que também é ativo.",
+                            "A Morfina é metabolizada em morfina-6-glicuronídeo, um metabólito ativo.",
+                            "A Prednisona é convertida em Prednisolona, sua forma ativa.",
+                            "O Ácido Acetilsalicílico (AAS) é biotransformado em Ácido Salicílico, que também possui atividade."
+                        ],
+                        correctAnswerIndex: 2,
+                        feedback: [
+                            "Incorreto. Este é um exemplo de um fármaco ativo que gera um metabólito ativo. A questão pede por um fármaco que se torna ativo (pró-fármaco).",
+                            "Incorreto. Similar ao Diazepam, a Morfina já é ativa e gera um metabólito também ativo.",
+                            "Correto. A Prednisona é um pró-fármaco. Ela é biologicamente inativa e precisa ser convertida no fígado em Prednisolona para exercer seu efeito anti-inflamatório.",
+                            "Incorreto. O AAS já possui atividade (antiplaquetária, por exemplo) antes de ser metabolizado em Ácido Salicílico, que também é ativo."
+                        ]
+                    }
+                ]
+            },
+            {
+                blockTitle: "Bloco 2: Sistema Citocromo P450 (CYP) e Fases do Metabolismo",
+                questions: [
+                    {
+                        questionText: "O sistema enzimático do citocromo P450 (CYP) é fundamental para o metabolismo da maioria dos fármacos. Onde se localiza a maior concentração dessas enzimas no organismo?",
+                        options: [
+                           "Nas membranas das hemácias, permitindo o metabolismo gradual de fármacos como a Lisdexanfetamina.",
+                           "No citosol das células renais, atuando diretamente na fase de secreção tubular.",
+                           "No retículo endoplasmático dos hepatócitos, no fígado.",
+                           "No plasma sanguíneo, onde realizam a maior parte das reações de hidrólise."
+                        ],
+                        correctAnswerIndex: 2,
+                        feedback: [
+                            "Incorreto. Embora algumas reações metabólicas possam ocorrer nas hemácias (como no caso da lisdexanfetamina), a principal e mais vasta família de enzimas CYP está no fígado.",
+                            "Incorreto. Enzimas CYP também existem nos rins, mas a maior concentração e importância metabólica para a maioria dos fármacos está no fígado. Além disso, elas se localizam no retículo endoplasmático, não no citosol.",
+                            "Correto. A maior concentração de enzimas do sistema CYP450 está localizada no fígado, especificamente ancorada na membrana do retículo endoplasmático liso dos hepatócitos. Elas são chamadas de enzimas microssomais.",
+                            "Incorreto. As enzimas plasmáticas (como as esterases) são responsáveis por algumas reações, mas o complexo sistema CYP450 não atua primariamente no plasma."
+                        ]
+                    },
+                    {
+                        questionText: "Um paciente está recebendo um fármaco que é metabolizado em duas fases. O metabólito resultante da Fase 1 ainda possui alguma lipossolubilidade. Qual é o objetivo principal da Reação de Fase 2 subsequente?",
+                        options: [
+                           "Realizar a oxidação, redução ou hidrólise do metabólito para aumentar sua reatividade.",
+                           "Adicionar moléculas endógenas polares ao metabólito, como o glicuronato, através de reações de conjugação, para aumentar drasticamente a hidrossolubilidade e facilitar a excreção.",
+                           "Ativar o fármaco por meio de hidroxilação para que ele possa se ligar ao seu receptor alvo.",
+                           "Quebrar o metabólito em moléculas menores, como CO2 e H2O, através da ação de desidrogenases."
+                        ],
+                        correctAnswerIndex: 1,
+                        feedback: [
+                            "Incorreto. Oxidação, redução e hidrólise são reações características da Fase 1, não da Fase 2.",
+                            "Correto. As reações de Fase 2, ou reações de conjugação, têm como objetivo adicionar um grupo polar grande (como ácido glicurônico, sulfato, glutationa) ao metabólito da Fase 1, tornando-o muito mais hidrossolúvel e facilmente excretável pelos rins ou pela bile.",
+                            "Incorreto. A hidroxilação é uma reação de Fase 1. Além disso, o objetivo da Fase 2 é a excreção, não a ativação.",
+                            "Incorreto. A quebra em CO2 e H2O é o resultado final do metabolismo de substâncias como o etanol, mas não descreve a função geral das reações de Fase 2."
+                        ]
+                    },
+                     {
+                        questionText: "O polimorfismo genético das enzimas do sistema CYP é uma causa conhecida de variações na resposta aos fármacos entre indivíduos. Um paciente com um polimorfismo que causa baixa atividade da enzima CYP2C19 está sendo tratado com Omeprazol, um substrato dessa enzima. Qual é a consequência clínica esperada?",
+                        options: [
+                           "O metabolismo do Omeprazol será acelerado, exigindo doses maiores para atingir o efeito terapêutico.",
+                           "A biodisponibilidade do Omeprazol será reduzida, diminuindo sua eficácia no controle da acidez gástrica.",
+                           "O Omeprazol terá seu metabolismo reduzido, levando a um aumento da sua concentração no sangue e potencializando seus efeitos ou toxicidade.",
+                           "Não haverá alteração clínica significativa, pois o Omeprazol é primariamente excretado de forma inalterada pelos rins."
+                        ],
+                        correctAnswerIndex: 2,
+                        feedback: [
+                            "Incorreto. Um polimorfismo de baixa atividade significa que a enzima funciona mais lentamente. Portanto, o metabolismo será mais lento, não acelerado.",
+                            "Incorreto. Com um metabolismo de primeira passagem hepática reduzido, a biodisponibilidade do Omeprazol na verdade aumentará, não diminuirá.",
+                            "Correto. Pacientes com baixa atividade da CYP2C19 são chamados de 'metabolizadores lentos'. Para fármacos que são substratos dessa enzima, como o Omeprazol, o resultado é uma depuração (clearance) mais lenta, concentrações plasmáticas mais altas e um efeito mais pronunciado ou duradouro com a mesma dose.",
+                            "Incorreto. O Omeprazol é extensamente metabolizado pelo fígado, principalmente pela CYP2C19 e CYP3A4, e as alterações nessa via têm sim impacto clínico."
+                        ]
+                    },
+                    {
+                        questionText: "Analisando as reações de biotransformação, o processo que converte o Ácido Acetilsalicílico em Ácido Salicílico é um exemplo de qual tipo de reação?",
+                        options: [
+                            "Reação de Fase 2 (Conjugação).",
+                            "Reação de Fase 1 (Hidrólise).",
+                            "Indução enzimática pelo sistema P450.",
+                            "Formação de um pró-fármaco."
+                        ],
+                        correctAnswerIndex: 1,
+                        feedback: [
+                            "Incorreto. A conjugação (Fase 2) ocorreria posteriormente, quando o Ácido Salicílico se liga ao glicuronato, por exemplo.",
+                            "Correto. O Ácido Acetilsalicílico é um éster. A quebra dessa molécula em Ácido Salicílico e ácido acético pela adição de água é uma reação de hidrólise, que é um tipo de reação de Fase 1.",
+                            "Incorreto. A indução enzimática é um processo de aumento da atividade das enzimas, não um tipo de reação química sofrida pelo fármaco.",
+                            "Incorreto. Este processo é a metabolização de um fármaco ativo, não a ativação de um pró-fármaco."
+                        ]
+                    },
+                    {
+                        questionText: "As reações de Fase 1 e Fase 2 são etapas sequenciais cruciais para a eliminação de xenobióticos. Qual das seguintes opções descreve corretamente a principal função das reações de Fase 1?",
+                        options: [
+                            "Adicionar um grupo polar grande, como o sulfato ou a glutationa, ao fármaco inalterado.",
+                            "Introduzir ou expor grupos funcionais no fármaco original (ex: -OH, -COOH) através de reações como oxidação, redução ou hidrólise.",
+                            "Tornar o fármaco mais lipossolúvel para facilitar sua redistribuição para o tecido adiposo.",
+                            "Conjugar diretamente o fármaco com proteínas plasmáticas para inativá-lo antes da excreção."
+                        ],
+                        correctAnswerIndex: 1,
+                        feedback: [
+                            "Incorreto. Adicionar grupos polares grandes é a função das reações de Fase 2 (conjugação).",
+                            "Correto. A Fase 1 serve como uma fase 'preparatória'. As reações de oxidação, redução ou hidrólise criam ou expõem 'alças' químicas (grupos funcionais) na molécula do fármaco, que podem então ser utilizadas para a conjugação na Fase 2.",
+                            "Incorreto. O objetivo do metabolismo é o oposto: tornar o fármaco menos lipossolúvel (mais polar) para facilitar a excreção.",
+                            "Incorreto. A ligação a proteínas plasmáticas é um processo de distribuição, não de biotransformação, e a conjugação ocorre com moléculas pequenas, não com proteínas inteiras como a albumina."
+                        ]
+                    }
+                ]
+            },
+            {
+                blockTitle: "Bloco 3: Interações Medicamentosas (Indução e Inibição Enzimática)",
+                questions: [
+                    {
+                        questionText: "Um paciente com tuberculose está em tratamento com Rifampicina. Concomitantemente, ele faz uso crônico de Omeprazol para doença do refluxo gastroesofágico. Sabendo que o Omeprazol é um substrato da CYP2C19 e a Rifampicina é um indutor desta enzima, qual é o resultado esperado dessa interação?",
+                        options: [
+                            "A Rifampicina inibirá o metabolismo do Omeprazol, aumentando sua concentração plasmática e o risco de efeitos adversos.",
+                            "A atividade da enzima CYP2C19 será aumentada, acelerando o metabolismo do Omeprazol, o que pode levar à diminuição de sua concentração no sangue e à perda de eficácia.",
+                            "O Omeprazol inibirá o metabolismo da Rifampicina, exigindo um ajuste de dose do antibiótico.",
+                            "Não haverá interação significativa, pois a indução enzimática afeta apenas a excreção renal, não o metabolismo hepático."
+                        ],
+                        correctAnswerIndex: 1,
+                        feedback: [
+                            "Incorreto. A Rifampicina é um indutor enzimático clássico, não um inibidor. Ela acelera, em vez de inibir, o metabolismo de substratos.",
+                            "Correto. A indução enzimática pela Rifampicina aumenta a quantidade e a atividade das enzimas CYP, incluindo a CYP2C19. Isso acelera a metabolização do Omeprazol, diminuindo sua concentração plasmática e potencialmente tornando-o ineficaz para controlar a acidez gástrica.",
+                            "Incorreto. O Omeprazol é o substrato que sofre a alteração; ele não é um inibidor conhecido do metabolismo da Rifampicina.",
+                            "Incorreto. A indução enzimática é um processo que ocorre primariamente no fígado, alterando a velocidade da biotransformação (metabolismo), e tem um impacto direto e significativo."
+                        ]
+                    },
+                    {
+                        questionText: "Uma paciente com fibrilação atrial utiliza Varfarina (substrato da CYP2C9) como anticoagulante. Ela desenvolve uma infecção fúngica e o médico prescreve Fluconazol (um inibidor da CYP2C9). Qual é o principal risco associado a esta nova prescrição?",
+                        options: [
+                            "O Fluconazol induzirá o metabolismo da Varfarina, diminuindo seu efeito e aumentando o risco de formação de trombos.",
+                            "O Fluconazol irá reduzir a velocidade do metabolismo da Varfarina, resultando em um aumento da sua concentração no sangue e um risco elevado de sangramentos.",
+                            "A Varfarina e o Fluconazol competirão pela reabsorção tubular no rim, sem alterar o metabolismo hepático.",
+                            "A interação levará à inativação de ambos os fármacos, resultando em falha terapêutica tanto do antifúngico quanto do anticoagulante."
+                        ],
+                        correctAnswerIndex: 1,
+                        feedback: [
+                            "Incorreto. O Fluconazol é um potente inibidor, não indutor, da CYP2C9. O risco seria o oposto da formação de trombos.",
+                            "Correto. Esta é uma interação medicamentosa clássica e perigosa. Ao inibir a CYP2C9, o Fluconazol diminui a eliminação da Varfarina. Isso eleva os níveis plasmáticos do anticoagulante, potencializando seu efeito e aumentando drasticamente o risco de hemorragias graves.",
+                            "Incorreto. A principal interação entre esses dois fármacos ocorre no metabolismo hepático via CYP2C9, não na excreção renal.",
+                            "Incorreto. A interação não leva à inativação, mas sim à potencialização do efeito da Varfarina, que é o problema clínico."
+                        ]
+                    },
+                    {
+                        questionText: "O conceito de inibição enzimática é crucial na prática clínica. Quando um fármaco 'A' é um inibidor da enzima que metaboliza um fármaco 'B', qual é a consequência farmacocinética para o fármaco 'B'?",
+                        options: [
+                            "A velocidade de excreção do fármaco 'B' aumenta, e sua biodisponibilidade diminui.",
+                            "A velocidade do metabolismo do fármaco 'B' diminui, a velocidade de sua excreção é reduzida e sua concentração no sangue tende a aumentar.",
+                            "A expressão gênica da enzima aumenta, resultando em uma metabolização mais rápida e eficiente do fármaco 'B'.",
+                            "A fração livre do fármaco 'B' no plasma diminui devido ao aumento da ligação às proteínas plasmáticas."
+                        ],
+                        correctAnswerIndex: 1,
+                        feedback: [
+                            "Incorreto. Ocorre exatamente o oposto: a velocidade de excreção diminui e a concentração/biodisponibilidade aumenta.",
+                            "Correto. A inibição enzimática bloqueia ou retarda a via metabólica do fármaco 'B'. Isso faz com que ele permaneça no corpo por mais tempo, elevando sua concentração plasmática e, consequentemente, o risco de toxicidade.",
+                            "Incorreto. O aumento da expressão gênica é o mecanismo da indução enzimática, não da inibição.",
+                            "Incorreto. A inibição metabólica não afeta diretamente a ligação às proteínas plasmáticas."
+                        ]
+                    },
+                    {
+                        questionText: "Um paciente faz uso de Diazepam (substrato da CYP2C19). Ele inicia o uso de Cimetidina, um conhecido inibidor enzimático, por conta própria. O que se pode esperar em relação ao efeito do Diazepam?",
+                        options: [
+                            "Redução do efeito sedativo, pois a Cimetidina induz o metabolismo do Diazepam.",
+                            "Aumento da velocidade de excreção do Diazepam, diminuindo sua meia-vida plasmática.",
+                            "Potencialização dos efeitos do Diazepam (sedação, sonolência), pois sua metabolização será inibida e sua concentração plasmática aumentará.",
+                            "Nenhuma alteração, pois a Cimetidina e o Diazepam são metabolizados por isoenzimas CYP diferentes."
+                        ],
+                        correctAnswerIndex: 2,
+                        feedback: [
+                            "Incorreto. A Cimetidina é um inibidor, não indutor.",
+                            "Incorreto. A excreção será reduzida, não aumentada.",
+                            "Correto. A Cimetidina é um inibidor de várias enzimas CYP, incluindo a CYP2C19. Ao inibir o metabolismo do Diazepam, ela causará um aumento de seus níveis séricos, o que pode levar a sedação excessiva, sonolência e outros efeitos adversos.",
+                            "Incorreto. A Cimetidina é um inibidor relativamente 'sujo', afetando múltiplas isoenzimas, incluindo as responsáveis pelo metabolismo do Diazepam."
+                        ]
+                    },
+                    {
+                        questionText: "Um homem de 55 anos, etilista crônico, é internado para uma cirurgia. O álcool é conhecido por ser um indutor enzimático do sistema CYP. Se for necessário administrar um anestésico que é metabolizado por este sistema, qual ajuste pode ser necessário em comparação a um paciente não etilista?",
+                        options: [
+                            "A dose do anestésico provavelmente precisará ser menor, pois o álcool inibe o metabolismo, aumentando o risco de toxicidade.",
+                            "A dose do anestésico provavelmente precisará ser maior, pois a indução enzimática causada pelo álcool acelera o metabolismo do anestésico, reduzindo seu efeito.",
+                            "O anestésico deve ser substituído por um que seja eliminado pelos pulmões, pois o fígado do paciente estará comprometido.",
+                            "A via de administração deve ser alterada de intravenosa para oral para evitar a interação metabólica."
+                        ],
+                        correctAnswerIndex: 1,
+                        feedback: [
+                            "Incorreto. O etilismo crônico causa indução, não inibição. A inibição aguda pode ocorrer se o paciente estiver intoxicado no momento da cirurgia, mas o efeito crônico é a indução.",
+                            "Correto. O uso crônico de álcool induz a expressão de enzimas CYP (principalmente CYP2E1). Isso significa que o fígado do paciente está 'preparado' para metabolizar substâncias mais rapidamente. Um anestésico que seja substrato desse sistema será eliminado mais rápido, exigindo doses maiores para manter o efeito desejado.",
+                            "Incorreto. Embora o fígado possa estar comprometido (esteatose, cirrose), o efeito farmacocinético imediato a ser considerado é a indução. A substituição não é a primeira linha de ajuste.",
+                            "Incorreto. A via intravenosa é comum para anestésicos e a interação metabólica ocorrerá de qualquer forma, pois o fármaco chegará ao fígado."
+                        ]
+                    }
+                ]
+            },
+             {
+                blockTitle: "Bloco 4: Casos Clínicos Específicos (Paracetamol, Álcool, Contraceptivos)",
+                questions: [
+                    {
+                        questionText: "Um jovem é levado à emergência após uma tentativa de suicídio com ingestão de uma alta dose de Paracetamol. Sabe-se que em overdose, a via de conjugação (glicuronização e sulfatação) fica saturada. Qual é o mecanismo de hepatotoxicidade do Paracetamol nesta situação?",
+                        options: [
+                           "O excesso de Paracetamol inibe as enzimas CYP450, levando ao acúmulo do fármaco e necrose hepática.",
+                           "O Paracetamol é desviado para uma via metabólica oxidativa pelo CYP450, gerando um metabólito tóxico (NAPQI). As reservas de glutationa, que neutralizariam o NAPQI, se esgotam, e o acúmulo de NAPQI causa a lesão dos hepatócitos.",
+                           "O Paracetamol em altas doses se conjuga preferencialmente com o sulfato, e esse conjugado é diretamente tóxico para o fígado.",
+                           "A overdose leva a uma rápida excreção renal do fármaco, causando necrose tubular aguda e, secundariamente, lesão hepática."
+                        ],
+                        correctAnswerIndex: 1,
+                        feedback: [
+                            "Incorreto. O problema não é a inibição do CYP450, mas sim sua atividade, que gera o metabólito tóxico.",
+                            "Correto. Em doses terapêuticas, a pequena quantidade de NAPQI formada é rapidamente neutralizada pela glutationa. Na overdose, as vias seguras de conjugação se saturam, mais paracetamol é desviado para a via CYP450, produzindo muito NAPQI. Quando a glutationa acaba, o NAPQI se liga a proteínas celulares do hepatócito, causando estresse oxidativo e necrose.",
+                            "Incorreto. Os metabólitos conjugados com sulfato e glicuronato são atóxicos e prontamente excretados. A toxicidade vem da via oxidativa.",
+                            "Incorreto. A toxicidade primária e mais grave do paracetamol é a hepática, não a renal, e o mecanismo é a formação do metabólito tóxico."
+                        ]
+                    },
+                    {
+                        questionText: "Qual é a base farmacológica para a administração de N-acetilcisteína (NAC) como antídoto na intoxicação por Paracetamol?",
+                        options: [
+                           "A NAC inibe competitivamente a enzima CYP450, impedindo a formação do metabólito tóxico NAPQI.",
+                           "A NAC acidifica a urina, acelerando a excreção renal do Paracetamol e de seus metabólitos.",
+                           "A NAC atua como um precursor para a síntese de glutationa, repondo os estoques hepáticos e permitindo a neutralização do NAPQI acumulado.",
+                           "A NAC se liga diretamente ao Paracetamol no plasma, impedindo sua absorção e distribuição para o fígado."
+                        ],
+                        correctAnswerIndex: 2,
+                        feedback: [
+                            "Incorreto. A NAC não atua inibindo o CYP450. Seu mecanismo é repor o substrato de neutralização.",
+                            "Incorreto. A manipulação do pH urinário não é uma estratégia eficaz para a intoxicação por paracetamol. A base do tratamento é neutralizar o metabólito tóxico.",
+                            "Correto. A N-acetilcisteína age fornecendo o substrato (cisteína) para que o fígado possa sintetizar mais glutationa. Com os estoques de glutationa repostos, o hepatócito consegue conjugar e neutralizar o NAPQI tóxico, prevenindo ou minimizando a necrose hepática.",
+                            "Incorreto. A NAC não age como o carvão ativado (ligando-se ao fármaco). Sua ação é intracelular, no hepatócito, repondo a glutationa."
+                        ]
+                    },
+                    {
+                        questionText: "Um paciente está em tratamento com Metronidazol para uma infecção bacteriana. Ele é advertido a não consumir bebidas alcoólicas durante o tratamento. Essa recomendação se baseia na possibilidade de ocorrer o 'efeito dissulfiram'. Qual é o mecanismo subjacente a esse efeito?",
+                        options: [
+                           "O Metronidazol induz a enzima álcool desidrogenase (ADH), acelerando a conversão de etanol em acetaldeído e causando toxicidade.",
+                           "O Metronidazol inibe a enzima aldeído desidrogenase, causando o acúmulo de acetaldeído, uma substância tóxica responsável por sintomas como vasodilatação, taquicardia e cefaleia.",
+                           "O álcool e o Metronidazol competem pela mesma enzima do citocromo P450, levando ao aumento da concentração de ambos e risco de toxicidade mútua.",
+                           "O álcool inibe a absorção gastrointestinal do Metronidazol, levando à falha do tratamento antibiótico."
+                        ],
+                        correctAnswerIndex: 1,
+                        feedback: [
+                            "Incorreto. O mecanismo não é a indução da ADH, mas sim a inibição da enzima seguinte na via metabólica do álcool.",
+                            "Correto. Assim como o fármaco Dissulfiram, o Metronidazol (e alguns outros medicamentos) pode inibir a aldeído desidrogenase. Isso interrompe o metabolismo do álcool na etapa do acetaldeído. O acúmulo de acetaldeído causa uma reação muito desagradável (náuseas, vômitos, cefaleia, etc.), que serve para desencorajar o consumo de álcool.",
+                            "Incorreto. Embora possa haver alguma interação no CYP450, o mecanismo clinicamente relevante e característico é a inibição da aldeído desidrogenase.",
+                            "Incorreto. O álcool geralmente não inibe significativamente a absorção do Metronidazol."
+                        ]
+                    },
+                    {
+                        questionText: "A circulação entero-hepática é um processo que pode prolongar a meia-vida de certos fármacos, como os estrogênios sintéticos presentes em contraceptivos orais. Qual é a etapa fundamental desse ciclo que pode ser afetada pelo uso de alguns antibióticos de amplo espectro?",
+                        options: [
+                           "A absorção inicial do contraceptivo no estômago.",
+                           "A conjugação do estrogênio com ácido glicurônico no fígado.",
+                           "A ação de enzimas da microbiota intestinal (ex: β-glicuronidases) que quebram os conjugados biliares, liberando o fármaco ativo para reabsorção.",
+                           "A filtração glomerular do fármaco inalterado nos rins."
+                        ],
+                        correctAnswerIndex: 2,
+                        feedback: [
+                            "Incorreto. A absorção inicial não é afetada por essa interação.",
+                            "Incorreto. A conjugação no fígado (Fase 2) é a etapa que precede a excreção biliar e o início do ciclo, não a etapa que é interrompida no intestino.",
+                            "Correto. Fármacos como os estrogênios são conjugados no fígado, excretados na bile para o intestino, onde bactérias da flora normal produzem enzimas que os desconjugam, liberando o fármaco para ser reabsorvido. Antibióticos de amplo espectro podem matar essas bactérias, interrompendo o ciclo e diminuindo a reabsorção, o que pode reduzir os níveis plasmáticos do hormônio.",
+                            "Incorreto. A circulação entero-hepática envolve o fígado, a bile e o intestino, não primariamente os rins."
+                        ]
+                    },
+                    {
+                        questionText: "Com base no material, qual dos seguintes antibióticos tem evidência comprovada de reduzir a eficácia dos contraceptivos orais por ser um potente indutor enzimático (CYP3A4)?",
+                        options: [
+                           "Ciprofloxacino.",
+                           "Metronidazol.",
+                           "Penicilina.",
+                           "Rifampicina."
+                        ],
+                        correctAnswerIndex: 3,
+                        feedback: [
+                            "Incorreto. O Ciprofloxacino é um inibidor de algumas enzimas CYP, não um indutor potente. A interação com contraceptivos é considerada teórica e de baixo risco.",
+                            "Incorreto. O Metronidazol não é um indutor enzimático significativo nesse contexto.",
+                            "Incorreto. As penicilinas e derivados não são conhecidos por induzirem as enzimas CYP e sua interação com contraceptivos é considerada muito baixa ou inexistente.",
+                            "Correto. A Rifampicina é o exemplo mais clássico de um antibiótico que é um potente indutor das enzimas CYP3A4. Ela acelera drasticamente o metabolismo dos estrogênios e progestágenos dos contraceptivos orais, levando a níveis subterapêuticos e alto risco de falha contraceptiva."
+                        ]
+                    }
+                ]
+            },
+            {
+                blockTitle: "Bloco 5: Farmacocinética Aplicada e Vias de Excreção",
+                questions: [
+                    {
+                        questionText: "Um fármaco tem uma meia-vida plasmática (T½) de 4 horas. Se uma dose inicial resulta em uma concentração plasmática de 80 mg/L, qual será a concentração plasmática esperada após 12 horas, assumindo uma cinética de eliminação de primeira ordem?",
+                        options: [
+                           "40 mg/L",
+                           "20 mg/L",
+                           "10 mg/L",
+                           "5 mg/L"
+                        ],
+                        correctAnswerIndex: 2,
+                        feedback: [
+                            "Incorreto. 40 mg/L seria a concentração após 4 horas (uma meia-vida).",
+                            "Incorreto. 20 mg/L seria a concentração após 8 horas (duas meias-vidas).",
+                            "Correto. A cada meia-vida (4 horas), a concentração cai pela metade. Após 4h (1ª T½) -> 40 mg/L. Após mais 4h (total 8h, 2ª T½) -> 20 mg/L. Após mais 4h (total 12h, 3ª T½) -> 10 mg/L.",
+                            "Incorreto. Esta concentração seria atingida após 16 horas (quatro meias-vidas)."
+                        ]
+                    },
+                    {
+                        questionText: "O conceito de 'clearance' ou depuração é um parâmetro farmacocinético fundamental. Qual das seguintes definições melhor descreve o clearance total de um fármaco?",
+                        options: [
+                           "A quantidade de fármaco eliminada na urina em um período de 24 horas.",
+                           "O volume de plasma que é completamente 'limpo' (depurado) do fármaco por unidade de tempo, refletindo a eficiência dos órgãos excretores.",
+                           "O tempo necessário para que a concentração plasmática do fármaco seja reduzida à metade.",
+                           "A fração do fármaco que atinge a circulação sistêmica de forma inalterada após a administração."
+                        ],
+                        correctAnswerIndex: 1,
+                        feedback: [
+                            "Incorreto. Isso descreve a quantidade excretada, não o clearance, que é um conceito de volume por tempo (ex: mL/min).",
+                            "Correto. O clearance é o parâmetro que melhor descreve a eficiência do corpo (rins, fígado, etc.) em eliminar um fármaco. Ele representa um volume teórico de plasma do qual o fármaco é completamente removido por unidade de tempo.",
+                            "Incorreto. Esta é a definição de meia-vida plasmática (T½).",
+                            "Incorreto. Esta é a definição de biodisponibilidade."
+                        ]
+                    },
+                    {
+                        questionText: "Um paciente com intoxicação por um fármaco de caráter ácido fraco (ex: fenobarbital) é admitido na UTI. Para acelerar a eliminação deste fármaco, uma das estratégias é a manipulação do pH urinário. Qual seria a abordagem correta e seu mecanismo?",
+                        options: [
+                           "Acidificar a urina para aumentar a ionização do fármaco, facilitando sua difusão pelas membranas e reabsorção tubular.",
+                           "Alcalinizar a urina para aumentar a fração ionizada do fármaco ácido, o que dificulta sua reabsorção tubular e favorece sua excreção.",
+                           "Acidificar a urina para que o fármaco ácido se torne menos ionizado e seja mais facilmente secretado ativamente no túbulo distal.",
+                           "Alcalinizar a urina para diminuir a filtração glomerular do fármaco, concentrando-o no plasma para hemodiálise."
+                        ],
+                        correctAnswerIndex: 1,
+                        feedback: [
+                            "Incorreto. Acidificar a urina faria com que o fármaco ácido ficasse na sua forma não ionizada, o que favoreceria a reabsorção tubular, não a excreção.",
+                            "Correto. Este princípio é chamado de 'aprisioanamento iônico'. Ao alcalinizar a urina (com bicarbonato de sódio, por exemplo), um fármaco ácido fraco doará seu próton, tornando-se ionizado (carregado). Nesta forma, ele é hidrossolúvel e não consegue atravessar as membranas lipídicas das células tubulares para ser reabsorvido, sendo 'aprisionado' na urina e excretado.",
+                            "Incorreto. O objetivo é aumentar a ionização para impedir a reabsorção passiva.",
+                            "Incorreto. A alcalinização não afeta a filtração glomerular e seu objetivo é aumentar a excreção renal, não concentrar o fármaco para diálise."
+                        ]
+                    },
+                    {
+                        questionText: "A excreção de fármacos no leite materno é uma preocupação importante na farmacoterapia de lactantes. Quais características de um fármaco aumentam o risco de sua passagem para o leite e potencial toxicidade para o lactente?",
+                        options: [
+                           "Alta polaridade (hidrossolubilidade) e alto peso molecular.",
+                           "Baixa lipossolubilidade e forte ligação a proteínas plasmáticas.",
+                           "Alta lipossolubilidade, pois permite a fácil difusão através das membranas lipídicas das glândulas mamárias.",
+                           "Eliminação exclusivamente por via renal na forma de metabólitos inativos."
+                        ],
+                        correctAnswerIndex: 2,
+                        feedback: [
+                            "Incorreto. Fármacos hidrossolúveis e de alto peso molecular têm dificuldade em atravessar membranas biológicas.",
+                            "Incorreto. A baixa lipossolubilidade dificulta a passagem, e a alta ligação proteica mantém o fármaco no plasma da mãe, reduzindo a quantidade disponível para passar para o leite.",
+                            "Correto. As membranas das células das glândulas mamárias são barreiras lipídicas. Fármacos lipossolúveis (apolares) atravessam essas barreiras facilmente por difusão passiva, acumulando-se no leite, que tem um componente gorduroso.",
+                            "Incorreto. Essa característica tornaria o fármaco mais seguro, pois significaria que ele não passa para o leite ou o faz de forma inativa."
+                        ]
+                    },
+                    {
+                        questionText: "Em uma situação de emergência, um médico precisa administrar adrenalina. A administração em bolus rápido é considerada de risco. Por que a injeção em bolus de certos fármacos pode causar toxicidade relativa?",
+                        options: [
+                           "Porque a absorção é muito lenta, levando a um acúmulo imprevisível no local da injeção.",
+                           "Porque a concentração plasmática sobe de forma abrupta, ultrapassando a janela terapêutica antes que o fármaco possa ser redistribuído ou metabolizado pelo organismo.",
+                           "Porque a injeção em bolus inibe o sistema CYP450, impedindo a metabolização do fármaco.",
+                           "Porque essa via de administração aumenta a ligação do fármaco às proteínas plasmáticas, reduzindo a fração livre e a eficácia."
+                        ],
+                        correctAnswerIndex: 1,
+                        feedback: [
+                            "Incorreto. A injeção em bolus intravenoso tem a absorção mais rápida possível (100% biodisponibilidade instantânea).",
+                            "Correto. A administração em bolus eleva a concentração plasmática a um pico muito alto e rápido. Para fármacos com janela terapêutica estreita (como adrenalina, quimioterápicos), esse pico pode facilmente exceder os níveis tóxicos antes que o corpo tenha tempo de distribuir o fármaco para os tecidos ou iniciar o metabolismo. Por isso, a infusão lenta é mais segura.",
+                            "Incorreto. A via de administração não inibe o sistema CYP450.",
+                            "Incorreto. A ligação às proteínas plasmáticas não é aumentada pela via de administração. Na verdade, uma concentração muito alta pode até saturar os sítios de ligação, aumentando a fração livre e a toxicidade."
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        const quizContainer = document.getElementById('quiz-container');
+
+        function renderQuiz() {
+            quizData.forEach((block, blockIndex) => {
+                const blockDiv = document.createElement('div');
+                blockDiv.className = 'mb-12';
+
+                const blockTitle = document.createElement('h2');
+                blockTitle.className = 'text-2xl font-bold text-gray-700 border-b-2 border-cyan-500 pb-2 mb-6';
+                blockTitle.textContent = block.blockTitle;
+                blockDiv.appendChild(blockTitle);
+
+                block.questions.forEach((q, questionIndex) => {
+                    const questionWrapper = document.createElement('div');
+                    questionWrapper.className = 'bg-white rounded-xl shadow-lg p-6 mb-8';
+                    // Correção: Usar data-attributes para identificar a pergunta
+                    questionWrapper.dataset.blockIndex = blockIndex;
+                    questionWrapper.dataset.questionIndex = questionIndex;
+
+                    const questionText = document.createElement('p');
+                    questionText.className = 'text-lg font-medium mb-4';
+                    questionText.textContent = `Questão ${questionIndex + 1}: ${q.questionText}`;
+
+                    const optionsDiv = document.createElement('div');
+                    optionsDiv.className = 'options-container space-y-3';
+
+                    q.options.forEach((opt, optIndex) => {
+                        const optionBtn = document.createElement('button');
+                        optionBtn.className = 'option-btn w-full text-left p-4 bg-gray-100 rounded-lg border-2 border-transparent hover:bg-cyan-100';
+                        optionBtn.textContent = `${String.fromCharCode(65 + optIndex)}) ${opt}`;
+                        optionBtn.dataset.index = optIndex;
+                        optionsDiv.appendChild(optionBtn);
+                    });
+                    
+                    const feedbackDiv = document.createElement('div');
+                    feedbackDiv.className = 'feedback-container hidden mt-6 space-y-3';
+                    
+                    q.feedback.forEach((fb, fbIndex) => {
+                       const feedbackItem = document.createElement('div');
+                       const isCorrect = fbIndex === q.correctAnswerIndex;
+                       feedbackItem.className = `p-3 rounded-md ${isCorrect ? 'feedback-correct' : 'feedback-incorrect'}`;
+                       feedbackItem.innerHTML = `<strong class="font-semibold">${String.fromCharCode(65 + fbIndex)} (${isCorrect ? 'Correta' : 'Incorreta'}):</strong> ${fb}`;
+                       feedbackDiv.appendChild(feedbackItem);
+                    });
+
+                    questionWrapper.appendChild(questionText);
+                    questionWrapper.appendChild(optionsDiv);
+                    questionWrapper.appendChild(feedbackDiv);
+                    blockDiv.appendChild(questionWrapper);
+                });
+                
+                quizContainer.appendChild(blockDiv);
+            });
+        }
+
+        function handleOptionClick(event) {
+            const selectedBtn = event.target.closest('.option-btn');
+            if (!selectedBtn) return;
+
+            const optionsContainer = selectedBtn.parentElement;
+            if (optionsContainer.dataset.answered) return;
+            optionsContainer.dataset.answered = 'true';
+
+            const questionWrapper = optionsContainer.closest('.bg-white');
+            const feedbackContainer = questionWrapper.querySelector('.feedback-container');
+
+            // Correção: Ler os índices diretamente dos data-attributes
+            const blockIndex = parseInt(questionWrapper.dataset.blockIndex);
+            const questionIndex = parseInt(questionWrapper.dataset.questionIndex);
+            const selectedIndex = parseInt(selectedBtn.dataset.index);
+
+            // Acesso seguro aos dados da questão
+            if (quizData[blockIndex] && quizData[blockIndex].questions[questionIndex]) {
+                const questionData = quizData[blockIndex].questions[questionIndex];
+                const correctIndex = questionData.correctAnswerIndex;
+            
+                Array.from(optionsContainer.children).forEach((btn, index) => {
+                    btn.disabled = true;
+                    if (index === correctIndex) {
+                        btn.classList.add('correct-answer');
+                    } else if (index === selectedIndex) {
+                        btn.classList.add('incorrect-answer');
+                    }
+                });
+
+                feedbackContainer.classList.remove('hidden');
+            } else {
+                console.error("Não foi possível encontrar os dados para a questão:", {blockIndex, questionIndex});
+            }
+        }
+
+        renderQuiz();
+        quizContainer.addEventListener('click', handleOptionClick);
+    </script>
+</body>
+</html>
+
